@@ -1,0 +1,16 @@
+name: Call Supabase Reminder Function
+
+on:
+  schedule:
+    - cron: "* * * * *"   # runs every minute
+  workflow_dispatch:
+
+jobs:
+  run-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase Function
+        run: |
+          curl -X POST \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            "${{ secrets.SUPABASE_FUNCTION_URL }}"
