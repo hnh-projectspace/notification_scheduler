@@ -2,7 +2,7 @@ name: Call Supabase Reminder Function
 
 on:
   schedule:
-    - cron: "* * * * *"   # runs every minute
+    - cron: "* * * * *" 
   workflow_dispatch:
 
 jobs:
